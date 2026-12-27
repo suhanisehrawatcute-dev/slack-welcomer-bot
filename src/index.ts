@@ -27,7 +27,15 @@ app.message(/hello fernando/i, async ({ message, say }) => {
   if (message.subtype === undefined) {
     await say(`Hey <@${message.user}>! Fernando the Seventy-Eighth reporting for duty! 🤖✨`);
   }
+});app.command('/fernando', async ({ command, ack, respond }) => {
+  
+  await ack();
+  await respond({
+    text: `Hey <@${command.user_id}>! 🎉 You're crushing it today—keep up the amazing work! 🚀`,
+    response_type: 'in_channel', 
+  });
 });
+
 
 (async () => {
   await app.start(process.env.PORT || 3000);
